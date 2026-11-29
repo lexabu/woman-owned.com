@@ -81,7 +81,7 @@ export const businesses: Business[] = [
     name: "Third Rock Consultants",
     slug: "third-rock-consultants",
     description:
-      "Environmental consulting firm headquartered in Lexington, Kentucky, founded in 2001 by Molly Foree Cummins, a licensed environmental attorney, and described on its site as woman-owned. Provides ecological surveys, environmental planning and permitting, stream and wetland restoration, stormwater management and site assessments. Certified as a woman-owned business enterprise by the Commonwealth of Kentucky.",
+      "Environmental consulting firm headquartered in Lexington, Kentucky, founded in 2001 by Molly Foree Cummins, a licensed environmental attorney, and described on its site as woman-owned. Provides ecological surveys, environmental planning and permitting, stream and wetland restoration, stormwater management and site assessments. Listed on the Kentucky MWBE certified register (Nov 2026) as a woman-owned business enterprise.",
     category: "Education & Services",
     city: "Lexington",
     state: "Kentucky",
@@ -108,7 +108,7 @@ export const businesses: Business[] = [
     name: "Abbie Jones Consulting",
     slug: "abbie-jones-consulting",
     description:
-      "Civil engineering and professional land surveying firm headquartered in Lexington, Kentucky, founded in 2011 by Abbie Jones, PE, PLS, and described on its site as 100% woman-owned. Offers boundary, ALTA/NSPS and topographic surveys, site design, grading and drainage design, and stormwater engineering. Certified as a woman-owned business enterprise by the Commonwealth of Kentucky.",
+      "Civil engineering and professional land surveying firm headquartered in Lexington, Kentucky, founded in 2011 by Abbie Jones, PE, PLS, and described on its site as 100% woman-owned. Offers boundary, ALTA/NSPS and topographic surveys, site design, grading and drainage design, and stormwater engineering. Listed on the Kentucky MWBE certified register (Nov 2026) as a woman-owned business enterprise.",
     category: "Education & Services",
     city: "Lexington",
     state: "Kentucky",
@@ -139,7 +139,7 @@ export const businesses: Business[] = [
     name: "Ashley Morgan Interiors",
     slug: "ashley-morgan-interiors",
     description:
-      "Boutique interior design studio based in Lexington, Kentucky, led by founder Ashley Bruggeman, an NCIDQ-certified interior designer and LEED Accredited Professional. Offers full-service residential design, furnishings and finishes, commercial design and a six-hour Design Day. Certified as a woman-owned business enterprise by the Commonwealth of Kentucky.",
+      "Boutique interior design studio based in Lexington, Kentucky, led by founder Ashley Bruggeman, an NCIDQ-certified interior designer and LEED Accredited Professional. Offers full-service residential design, furnishings and finishes, commercial design and a six-hour Design Day. Listed on the Kentucky MWBE certified register (Nov 2026) as a woman-owned business enterprise.",
     category: "Home & Lifestyle",
     city: "Lexington",
     state: "Kentucky",
@@ -163,7 +163,7 @@ export const businesses: Business[] = [
     name: "Thea's Bass & Biddy Kitchen",
     slug: "theas-bass-biddy-kitchen",
     description:
-      "Restaurant and catering business in Lexington, Kentucky, run by owner and founder Thea M. Mason, a Detroit native whose menu is billed as \"straight from the Motor City.\" Caters private gatherings, community events and office lunches, delivers within 20 miles of ZIP code 40511, and serves at fairs, festivals and pop-up locations. Listed in the Commonwealth of Kentucky's minority and woman-owned business enterprise certification program.",
+      "Restaurant and catering business in Lexington, Kentucky, run by owner and founder Thea M. Mason, a Detroit native whose menu is billed as \"straight from the Motor City.\" Caters private gatherings, community events and office lunches, delivers within 20 miles of ZIP code 40511, and serves at fairs, festivals and pop-up locations. Listed on the Kentucky MWBE certified register (Nov 2026).",
     category: "Food & Dining",
     city: "Lexington",
     state: "Kentucky",
@@ -192,7 +192,7 @@ export const businesses: Business[] = [
     name: "Fabulously Fit Fitness",
     slug: "fabulously-fit-fitness",
     description:
-      "Fitness business in Lexington, Kentucky, founded by owner Shuntella Whitfield, who began teaching Zumba in 2014 after losing 72 pounds in 2012. Runs the Soca Mi Shirt dance fitness class and the annual Fit For Fashion runway show, and is the author of the Fabulously Fit Fitness Journal. Listed in the Commonwealth of Kentucky's minority and woman-owned business enterprise certification program.",
+      "Fitness business in Lexington, Kentucky, founded by owner Shuntella Whitfield, who began teaching Zumba in 2014 after losing 72 pounds in 2012. Runs the Soca Mi Shirt dance fitness class and the annual Fit For Fashion runway show, and is the author of the Fabulously Fit Fitness Journal. Listed on the Kentucky MWBE certified register (Nov 2026).",
     category: "Beauty & Wellness",
     city: "Lexington",
     state: "Kentucky",
@@ -221,7 +221,7 @@ export const businesses: Business[] = [
     name: "Metro Towing",
     slug: "metro-towing",
     description:
-      "Towing and hauling company at 855 Angliana Avenue in Lexington, Kentucky, started as a family-owned business in 1989 and described on its site as one of few women-owned companies in its industry. Offers towing, hauling and private property impounding, and is one of two companies in its area trusted to transport delicate medical equipment. Certified as a woman-owned business enterprise by the Commonwealth of Kentucky.",
+      "Towing and hauling company at 855 Angliana Avenue in Lexington, Kentucky, started as a family-owned business in 1989 and described on its site as one of few women-owned companies in its industry. Offers towing, hauling and private property impounding, and says it is one of two companies in its area trusted to transport delicate medical equipment. Listed on the Kentucky MWBE certified register (Nov 2026) as a woman-owned business enterprise.",
     category: "Education & Services",
     city: "Lexington",
     state: "Kentucky",
@@ -241,12 +241,12 @@ export const businesses: Business[] = [
     name: "Wiser Strategies",
     slug: "wiser-strategies",
     description:
-      "Strategic communication and creative services firm in Lexington, Kentucky, led by President Nancy Wiser. Provides public relations, marketing, research and advocacy, including branding, media relations, crisis communication and events. Certified as a woman-owned business enterprise by the Commonwealth of Kentucky.",
+      "Strategic communication and creative services firm in Lexington, Kentucky, founded by Nancy Wiser, its Founder & President. Provides public relations, marketing, research and advocacy, including branding, media relations, crisis communication and events. Listed on the Kentucky MWBE certified register (Nov 2026) as a woman-owned business enterprise.",
     category: "Education & Services",
     city: "Lexington",
     state: "Kentucky",
     website: "https://wiserstrategies.com",
-    owners: [{ name: "Nancy Wiser" }],
+    owners: [{ name: "Nancy Wiser", founderVerified: true }],
     image: "/images/placeholder.svg",
     services: [
       "Communication Campaigns",
