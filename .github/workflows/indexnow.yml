@@ -1,0 +1,22 @@
+name: IndexNow
+
+# Pings IndexNow engines (Bing etc.) after each production deploy. Best-effort only.
+on:
+  push:
+    branches: [ main ]
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    continue-on-error: true
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        sparse-checkout: scripts/indexnow.mjs
+        sparse-checkout-cone-mode: false
+    - run: node scripts/indexnow.mjs
