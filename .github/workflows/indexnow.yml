@@ -1,9 +1,12 @@
 name: IndexNow
 
-# Pings IndexNow engines (Bing etc.) after each production deploy. Best-effort only.
+# Pings IndexNow engines (Bing etc.) after each successful production deployment.
+# Best-effort only. Note: deployment_status workflows run from the default branch.
 on:
-  push:
-    branches: [ main ]
+  deployment_status:
+
+permissions:
+  contents: read
 
 concurrency:
   group: indexnow
@@ -11,12 +14,22 @@ concurrency:
 
 jobs:
   submit:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment_status.environment == 'Production'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 5
     continue-on-error: true
     steps:
     - uses: actions/checkout@v7
       with:
-        sparse-checkout: scripts/indexnow.mjs
-        sparse-checkout-cone-mode: false
-    - run: node scripts/indexnow.mjs
+        ref: ${{ github.event.deployment.sha }}
+        fetch-depth: 2
+    - name: Skip when no site content changed
+      id: changes
+      run: |
+        if git diff --name-only HEAD^ HEAD | grep -qE '^(src|public)/'; then
+          echo "content=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "No src/ or public/ changes in this deploy; skipping IndexNow."
+        fi
+    - if: steps.changes.outputs.content == 'true'
+      run: node scripts/indexnow.mjs
