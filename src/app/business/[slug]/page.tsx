@@ -218,7 +218,7 @@ export default async function BusinessPage({ params }: PageProps) {
                 <div className="bg-white rounded-lg shadow-sm p-6 mb-6">
                   <h3 className="font-semibold text-lg text-gray-900 mb-4">Support This Business</h3>
                   <p className="text-gray-600 mb-4">
-                    Help support {business.owners?.map((owner) => owner.name).join(' and ') ?? business.name} and other women entrepreneurs by visiting their website and sharing with your network.
+                    Help support {business.owners?.length ? business.owners.map((owner) => owner.name).join(' and ') : business.name} and other women entrepreneurs by visiting their website and sharing with your network.
                   </p>
                   <a
                     href={business.website}
