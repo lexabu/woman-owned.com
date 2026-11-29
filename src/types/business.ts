@@ -1,3 +1,11 @@
+/** Only set when verified against the business's own site. */
+export interface Owner {
+  name: string;
+  bio?: string;
+  /** True only where the business's own site names this person as a founder. */
+  founderVerified?: true;
+}
+
 export interface Business {
   id: string;
   name: string;
@@ -8,14 +16,7 @@ export interface Business {
   state: string;
   /** Only set when the business's own site is live and verified. */
   website?: string;
-  appointmentsUrl?: string;
-  /** Only set when verified against the business's own site. */
-  owner?: {
-    name: string;
-    bio?: string;
-    /** True only where the business's own site names this person as its founder. */
-    founderVerified?: true;
-  };
+  owners?: Owner[];
   image: string;
   services: string[];
   socialMedia?: {
@@ -24,7 +25,6 @@ export interface Business {
     twitter?: string;
   };
   contact?: {
-    label?: string;
     phone?: string;
     email?: string;
     address?: string;

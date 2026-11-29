@@ -6,13 +6,13 @@ This document outlines all features and capabilities of the Woman-Owned.com plat
 
 ### 🏠 Homepage
 - **Hero Section** with mission statement and clear value proposition
-- **Featured Business Cards** showcasing 3 Lexington businesses
+- **Featured Business Cards** showcasing featured businesses for the selected city
 - **Statistics Dashboard** showing platform growth metrics
 - **Mission Section** explaining platform purpose and values
 - **Call-to-Action Sections** driving user engagement
 
 ### 📊 Business Directory
-- **Multi-level Navigation**: `/directory`, `/directory/lexington`, `/directory/lexington/beauty`
+- **Multi-level Navigation**: `/directory`, `/directory/lexington`, `/directory/lexington/fashion`
 - **Category Filtering**: Beauty & Wellness, Fashion & Jewelry, Home & Lifestyle
 - **City-based Organization**: Scalable to multiple cities
 - **Search-friendly URLs** for optimal SEO

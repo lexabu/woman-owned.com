@@ -1,6 +1,6 @@
 # Woman-Owned.com
 
-A modern, SEO-optimized directory platform celebrating women-owned businesses across America. Built with Next.js 15, TypeScript, and Tailwind CSS.
+A modern, SEO-optimized directory platform celebrating women-owned businesses. It is small and growing city by city; every listing is checked against the business's own website. Built with Next.js 15, TypeScript, and Tailwind CSS.
 
 ## 🌟 Features
 
@@ -61,11 +61,7 @@ src/
 
 ## 🏢 Featured Businesses
 
-Currently featuring amazing women-owned businesses in Lexington, Kentucky:
-
-- **Lana Salon Suite** - Premier beauty salon services
-- **Almaza Fine Jewelry** - Custom jewelry and engagement rings  
-- **Shop Marais Home** - Curated home decor and lifestyle boutique
+Every listing in `src/data/businesses.ts` is checked against the business's own website before it is added. Cities, categories, counts, the sitemap and `/llms.txt` are all derived from that list, so removing a listing removes it everywhere.
 
 ## 🔧 Tech Stack
 

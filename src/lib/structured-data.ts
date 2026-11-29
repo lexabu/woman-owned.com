@@ -36,13 +36,16 @@ export const websiteJsonLd = (): JsonLdNode => ({
 
 /**
  * A listing is a LocalBusiness only when its public street address is known (and shown on the page);
- * otherwise it is an Organization. Founder is emitted only where the business's own site names one (owner.founderVerified).
+ * otherwise it is an Organization. One founder Person is emitted per owner whom the business's own site names as a founder (founderVerified).
  */
 export function businessJsonLd(business: Business): JsonLdNode {
   const pageUrl = absoluteUrl(businessPath(business));
   const image = businessImage(business);
   const sameAs = socialProfiles(business).map((profile) => profile.url);
   const streetAddress = business.contact?.address;
+  const founders = (business.owners ?? [])
+    .filter((owner) => owner.founderVerified)
+    .map((owner) => ({ '@type': 'Person', name: owner.name }));
 
   return {
     '@type': streetAddress ? 'LocalBusiness' : 'Organization',
@@ -64,7 +67,7 @@ export function businessJsonLd(business: Business): JsonLdNode {
         }
       : undefined,
     areaServed: { '@type': 'City', name: business.city },
-    founder: business.owner?.founderVerified && { '@type': 'Person', name: business.owner.name },
+    founder: founders.length > 0 ? founders : undefined,
     sameAs: sameAs.length > 0 ? sameAs : undefined,
   };
 }

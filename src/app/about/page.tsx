@@ -93,15 +93,13 @@ export default function AboutPage() {
             
             <p className="text-gray-700 text-lg leading-relaxed mb-6">
               We believe in building strong communities by connecting people with amazing women-owned 
-              businesses. Our platform works across the nation, creating a model that truly benefits both 
-              businesses and customers. Every women-owned business in our directory gets the attention 
-              and support they need to thrive.
+              businesses. Every business in our directory has been checked against its own website, 
+              so you can count on a listing being a real, current business.
             </p>
             
             <p className="text-gray-700 text-lg leading-relaxed mb-8">
-              Our nationwide network celebrates women entrepreneurs in cities and towns across America. 
-              Each community we serve makes our entire network stronger, creating more opportunities for 
-              discovery, connection, and growth.
+              We are a small directory that is growing city by city. If you own a women-owned 
+              business we should list, submit it and we will check it against your website.
             </p>
           </div>
         </div>

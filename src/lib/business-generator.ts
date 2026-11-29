@@ -36,10 +36,7 @@ export function generateBusinessData(input: BusinessInput): Business {
     city: input.city,
     state: input.state,
     website: input.website,
-    owner: {
-      name: input.ownerName,
-      bio: input.ownerBio,
-    },
+    owners: [{ name: input.ownerName, bio: input.ownerBio }],
     image: '/images/placeholder.svg', // Default placeholder
     services: input.services,
     socialMedia: {
@@ -68,11 +65,9 @@ export function formatBusinessForDataFile(business: Business): string {
     city: '${business.city}',
     state: '${business.state}',
 ${business.website ? `    website: '${business.website}',\n` : ''}${
-      business.owner ? `    owner: {
-      name: '${business.owner.name}',${
-        business.owner.bio ? `\n      bio: '${business.owner.bio.replace(/'/g, "\\'")}'` : ''
-      }
-    },
+      business.owners?.length ? `    owners: [
+${business.owners.map(owner => `      { name: '${owner.name}'${owner.bio ? `, bio: '${owner.bio.replace(/'/g, "\\'")}'` : ''} }`).join(',\n')}
+    ],
 ` : ''
     }    image: '${business.image}',
     services: [

@@ -8,7 +8,7 @@ import { itemListJsonLd } from '@/lib/structured-data';
 
 export const metadata = pageMetadata({
   title: "Business Directory | Woman-Owned",
-  description: "Browse our complete directory of women-owned businesses. Find amazing local businesses by city and category.",
+  description: "Browse the women-owned businesses listed on Woman-Owned, each checked against its own website. Filter by city and category.",
   path: '/directory',
 });
 
@@ -22,7 +22,7 @@ export default function DirectoryPage() {
             Business Directory
           </h1>
           <p className="text-xl text-gray-600">
-            Discover amazing women-owned businesses in your area
+            Women-owned businesses checked against their own websites
           </p>
         </div>
       </div>
@@ -65,14 +65,10 @@ export default function DirectoryPage() {
                 </h3>
                 <div className="space-y-2">
                   {categories.map((category) => (
-                    <Link
-                      key={category.slug}
-                      href={`/directory/lexington/${category.slug}`}
-                      className="block p-2 rounded hover:bg-gray-50 transition-colors"
-                    >
+                    <div key={category.slug} className="p-2">
                       <span className="text-gray-700">{category.name}</span>
                       <span className="text-sm text-gray-500 ml-2">({category.businessCount})</span>
-                    </Link>
+                    </div>
                   ))}
                 </div>
               </div>
@@ -86,7 +82,7 @@ export default function DirectoryPage() {
                 All Businesses ({businesses.length})
               </h2>
               <p className="text-gray-600">
-                Supporting women entrepreneurs across the country
+                Currently listing {businesses.length} businesses in {cities.length} cities
               </p>
             </div>
             

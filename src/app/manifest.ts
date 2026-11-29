@@ -1,7 +1,9 @@
 import { MetadataRoute } from 'next';
 import { COLORS } from '@/utils/constants';
+import { getAllCities } from '@/utils/businessUtils';
 
 export default function manifest(): MetadataRoute.Manifest {
+  const [firstCity] = getAllCities();
   return {
     name: 'Woman-Owned Business Directory',
     short_name: 'Woman-Owned',
@@ -56,10 +58,10 @@ export default function manifest(): MetadataRoute.Manifest {
         icons: [{ src: '/icon-192.png', sizes: '192x192' }]
       },
       {
-        name: 'Lexington Businesses',
-        short_name: 'Lexington',
-        description: 'View businesses in Lexington, KY',
-        url: '/directory/lexington',
+        name: `${firstCity.name} Businesses`,
+        short_name: firstCity.name,
+        description: `View businesses in ${firstCity.name}, ${firstCity.state}`,
+        url: `/directory/${firstCity.slug}`,
         icons: [{ src: '/icon-192.png', sizes: '192x192' }]
       }
     ],

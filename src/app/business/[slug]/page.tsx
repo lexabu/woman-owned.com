@@ -131,7 +131,7 @@ export default async function BusinessPage({ params }: PageProps) {
                 {(business.contact?.address || business.contact?.phone || business.contact?.email) && (
                   <div className="mb-6">
                     <h3 className="font-semibold text-lg text-gray-900 mb-3">
-                      {business.contact.label ?? 'Contact Information'}
+                      Contact Information
                     </h3>
                     <div className="space-y-2">
                       {business.contact.address && (
@@ -162,18 +162,6 @@ export default async function BusinessPage({ params }: PageProps) {
                   </div>
                 )}
                 
-                {business.appointmentsUrl && (
-                  <a
-                    href={business.appointmentsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mb-6 inline-flex items-center font-semibold text-navy-600 hover:underline"
-                  >
-                    Find a stylist for appointments
-                    <ExternalLink className="ml-2 h-4 w-4" />
-                  </a>
-                )}
-
                 {/* Social Media */}
                 {socials.length > 0 && (
                   <div className="flex space-x-4">
@@ -216,12 +204,12 @@ export default async function BusinessPage({ params }: PageProps) {
               </div>
               
               {/* Owner Bio */}
-              {business.owner?.bio && (
-                <div className="bg-white rounded-lg shadow-sm p-6">
-                  <h2 className="text-2xl font-bold text-gray-900 mb-4">About {business.owner.name}</h2>
-                  <p className="text-gray-700 leading-relaxed">{business.owner.bio}</p>
+              {business.owners?.filter((owner) => owner.bio).map((owner) => (
+                <div key={owner.name} className="bg-white rounded-lg shadow-sm p-6">
+                  <h2 className="text-2xl font-bold text-gray-900 mb-4">About {owner.name}</h2>
+                  <p className="text-gray-700 leading-relaxed">{owner.bio}</p>
                 </div>
-              )}
+              ))}
             </div>
             
             {/* Sidebar */}
@@ -230,7 +218,7 @@ export default async function BusinessPage({ params }: PageProps) {
                 <div className="bg-white rounded-lg shadow-sm p-6 mb-6">
                   <h3 className="font-semibold text-lg text-gray-900 mb-4">Support This Business</h3>
                   <p className="text-gray-600 mb-4">
-                    Help support {business.owner?.name ?? business.name} and other women entrepreneurs by visiting their website and sharing with your network.
+                    Help support {business.owners?.map((owner) => owner.name).join(' and ') ?? business.name} and other women entrepreneurs by visiting their website and sharing with your network.
                   </p>
                   <a
                     href={business.website}

@@ -14,11 +14,11 @@ import {
 } from '@/utils/businessUtils';
 import { APP_CONFIG } from '@/utils/constants';
 
-/** Home page hero, stats and featured listings for the city the visitor picks (server-rendered for Lexington). */
+/** Home page hero, stats and featured listings for the city the visitor picks (server-rendered for the first city in the data). */
 export default function HomeCityHighlights() {
-  const [selectedCity, setSelectedCity] = useState('lexington');
-  
   const cities = getAllCities();
+  const [selectedCity, setSelectedCity] = useState(cities[0].slug);
+
   const currentCity = getCityBySlug(selectedCity) || cities[0];
   const featuredBusinesses = getFeaturedBusinessesByCity(selectedCity);
   const totalCities = getTotalCityCount();
