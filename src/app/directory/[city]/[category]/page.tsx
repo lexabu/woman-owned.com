@@ -10,7 +10,8 @@ import {
   getCityBySlug, 
   cityExists,
   categoryExists,
-  getAllCategoriesWithCounts
+  getAllCategoriesWithCounts,
+  getAllCities
 } from '@/utils/businessUtils';
 import { APP_CONFIG } from '@/utils/constants';
 
@@ -41,17 +42,11 @@ export async function generateMetadata({ params }: CityCategory) {
 }
 
 export async function generateStaticParams() {
-  const cities = ['lexington', 'los-angeles', 'miami', 'new-orleans', 'lafayette', 'atlanta'];
-  const categories = ['beauty', 'fashion', 'home', 'food', 'services'];
-  
-  const params = [];
-  for (const city of cities) {
-    for (const category of categories) {
-      params.push({ city, category });
-    }
-  }
-  
-  return params;
+  return getAllCities().flatMap((city) =>
+    getAllCategoriesWithCounts()
+      .filter((category) => getBusinessesByCityAndCategory(city.slug, category.slug).length > 0)
+      .map((category) => ({ city: city.slug, category: category.slug })),
+  );
 }
 
 export default async function CityCategory({ params }: CityCategory) {
@@ -67,7 +62,7 @@ export default async function CityCategory({ params }: CityCategory) {
   const category = categories.find(cat => cat.slug === resolvedParams.category);
   const businesses = getBusinessesByCityAndCategory(resolvedParams.city, resolvedParams.category);
 
-  if (!city || !category) {
+  if (!city || !category || businesses.length === 0) {
     notFound();
   }
 
@@ -112,40 +107,21 @@ export default async function CityCategory({ params }: CityCategory) {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {businesses.length > 0 ? (
-          <>
-            <JsonLd data={itemListJsonLd(`Women-owned ${category.name} businesses in ${city.name}, ${city.state}`, businesses)} />
-            <div className="mb-6">
-              <h2 className="text-2xl font-bold text-gray-900 mb-2">
-                {category.name} in {city.name}
-              </h2>
-              <p className="text-gray-600">
-                Discover amazing women-owned {category.name.toLowerCase()} businesses
-              </p>
-            </div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {businesses.map((business) => (
-                <BusinessCard key={business.id} business={business} />
-              ))}
-            </div>
-          </>
-        ) : (
-          <div className="text-center py-12">
-            <p className="text-xl text-gray-600 mb-4">
-              No {category.name.toLowerCase()} businesses found in {city.name} yet.
-            </p>
-            <p className="text-gray-500 mb-6">
-              Be the first to add your {category.name.toLowerCase()} business to our directory!
-            </p>
-            <Link
-              href="/submit"
-              className="inline-flex items-center bg-coral-500 hover:bg-coral-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors"
-            >
-              Submit Your Business
-            </Link>
-          </div>
-        )}
+        <JsonLd data={itemListJsonLd(`Women-owned ${category.name} businesses in ${city.name}, ${city.state}`, businesses)} />
+        <div className="mb-6">
+          <h2 className="text-2xl font-bold text-gray-900 mb-2">
+            {category.name} in {city.name}
+          </h2>
+          <p className="text-gray-600">
+            Discover amazing women-owned {category.name.toLowerCase()} businesses
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {businesses.map((business) => (
+            <BusinessCard key={business.id} business={business} />
+          ))}
+        </div>
       </div>
     </div>
   );

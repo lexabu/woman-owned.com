@@ -72,7 +72,7 @@ curl -w "@curl-format.txt" -o /dev/null -s https://your-site.com
 2. **Schema Markup Validator**: [validator.schema.org](https://validator.schema.org)
 3. **Test URLs**:
    - Homepage: `https://your-site.com`
-   - Business page: `https://your-site.com/business/lana-salon-suite`
+   - Business page: `https://your-site.com/business/marais-home`
    - Category page: `https://your-site.com/directory/lexington/beauty`
 
 #### Meta Tags Testing
@@ -200,7 +200,7 @@ npx axe https://your-site.com
 npx pa11y https://your-site.com
 
 # Test specific pages
-npx pa11y https://your-site.com/business/lana-salon-suite
+npx pa11y https://your-site.com/business/marais-home
 npx pa11y https://your-site.com/directory/lexington
 ```
 
@@ -215,7 +215,7 @@ module.exports = {
       url: [
         'http://localhost:3000/',
         'http://localhost:3000/directory',
-        'http://localhost:3000/business/lana-salon-suite'
+        'http://localhost:3000/business/marais-home'
       ],
       numberOfRuns: 3
     },

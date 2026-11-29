@@ -9,6 +9,7 @@ import {
   getBusinessesByCity, 
   getCityBySlug, 
   cityExists,
+  getAllCities,
   getAllCategoriesWithCounts,
   getBusinessesByCityAndCategory 
 } from '@/utils/businessUtils';
@@ -38,17 +39,7 @@ export async function generateMetadata({ params }: CityPageProps) {
 }
 
 export async function generateStaticParams() {
-  // Generate paths for all cities
-  const cities = [
-    { city: 'lexington' },
-    { city: 'los-angeles' },
-    { city: 'miami' },
-    { city: 'new-orleans' },
-    { city: 'lafayette' },
-    { city: 'atlanta' },
-  ];
-  
-  return cities;
+  return getAllCities().map((city) => ({ city: city.slug }));
 }
 
 export default async function CityDirectoryPage({ params }: CityPageProps) {

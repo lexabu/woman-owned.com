@@ -154,10 +154,9 @@ async function main() {
       console.log('=====================================');
       console.log(businessObject + ',');
       console.log('\n✨ Don\'t forget to:');
-      console.log('1. Update the categories array if this is a new category');
-      console.log('2. Update the cities array if this is a new city');
-      console.log('3. Add a proper business image to public/images/');
-      console.log('4. Run npm run build to regenerate the sitemap');
+      console.log('1. Check the business against its own website before adding it (see the note atop that file)');
+      console.log('2. Add a proper business image to public/images/');
+      console.log('3. Run npm run build (cities, categories, sitemap and llms.txt follow the data)');
     } else {
       console.log('\n❌ Business not added.');
     }

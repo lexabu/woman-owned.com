@@ -9,7 +9,7 @@ export default function Footer() {
           <div className="col-span-1 md:col-span-2">
             <h3 className="text-2xl font-bold mb-4">Woman-Owned</h3>
             <p className="text-gray-300 mb-4">
-              Celebrating and supporting women-owned businesses across America. 
+              Celebrating and supporting women-owned businesses. 
               Discover amazing local businesses, connect with inspiring entrepreneurs, 
               and help build stronger communities.
             </p>
@@ -71,7 +71,7 @@ export default function Footer() {
         
         <div className="border-t border-gray-700 mt-8 pt-8 text-center">
           <p className="text-gray-300">
-            © {new Date().getFullYear()} Woman-Owned. All rights reserved. Supporting women entrepreneurs nationwide.
+            © {new Date().getFullYear()} Woman-Owned. All rights reserved. Supporting women entrepreneurs.
           </p>
         </div>
       </div>
