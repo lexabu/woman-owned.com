@@ -204,12 +204,12 @@ export default async function BusinessPage({ params }: PageProps) {
               </div>
               
               {/* Owner Bio */}
-              {business.owner?.bio && (
-                <div className="bg-white rounded-lg shadow-sm p-6">
-                  <h2 className="text-2xl font-bold text-gray-900 mb-4">About {business.owner.name}</h2>
-                  <p className="text-gray-700 leading-relaxed">{business.owner.bio}</p>
+              {business.owners?.filter((owner) => owner.bio).map((owner) => (
+                <div key={owner.name} className="bg-white rounded-lg shadow-sm p-6">
+                  <h2 className="text-2xl font-bold text-gray-900 mb-4">About {owner.name}</h2>
+                  <p className="text-gray-700 leading-relaxed">{owner.bio}</p>
                 </div>
-              )}
+              ))}
             </div>
             
             {/* Sidebar */}
@@ -218,7 +218,7 @@ export default async function BusinessPage({ params }: PageProps) {
                 <div className="bg-white rounded-lg shadow-sm p-6 mb-6">
                   <h3 className="font-semibold text-lg text-gray-900 mb-4">Support This Business</h3>
                   <p className="text-gray-600 mb-4">
-                    Help support {business.owner?.name ?? business.name} and other women entrepreneurs by visiting their website and sharing with your network.
+                    Help support {business.owners?.map((owner) => owner.name).join(' and ') ?? business.name} and other women entrepreneurs by visiting their website and sharing with your network.
                   </p>
                   <a
                     href={business.website}

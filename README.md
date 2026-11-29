@@ -1,6 +1,6 @@
 # Woman-Owned.com
 
-A modern, SEO-optimized directory platform celebrating women-owned businesses across America. Built with Next.js 15, TypeScript, and Tailwind CSS.
+A modern, SEO-optimized directory platform celebrating women-owned businesses. It is small and growing city by city; every listing is checked against the business's own website. Built with Next.js 15, TypeScript, and Tailwind CSS.
 
 ## 🌟 Features
 

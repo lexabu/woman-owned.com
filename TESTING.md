@@ -73,7 +73,7 @@ curl -w "@curl-format.txt" -o /dev/null -s https://your-site.com
 3. **Test URLs**:
    - Homepage: `https://your-site.com`
    - Business page: `https://your-site.com/business/marais-home`
-   - Category page: `https://your-site.com/directory/lexington/beauty`
+   - Category page: `https://your-site.com/directory/lexington/fashion`
 
 #### Meta Tags Testing
 ```bash

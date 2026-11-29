@@ -18,9 +18,7 @@ export const businesses: Business[] = [
     city: "Lexington",
     state: "Kentucky",
     website: "https://almazafinejewelry.com",
-    owner: {
-      name: "Maysoon",
-    },
+    owners: [{ name: "Maysoon" }],
     image: "/images/placeholder.svg",
     services: [
       "Custom Jewelry Design",
@@ -53,10 +51,7 @@ export const businesses: Business[] = [
     city: "Lexington",
     state: "Kentucky",
     website: "https://shopmaraishome.com",
-    owner: {
-      name: "Katie DesMarais",
-      founderVerified: true,
-    },
+    owners: [{ name: "Katie DesMarais", founderVerified: true }],
     image: "/images/placeholder.svg",
     services: [
       "Custom Interior Design",
@@ -89,10 +84,10 @@ export const businesses: Business[] = [
     city: "Lafayette",
     state: "Louisiana",
     website: "https://somethingborrowedblooms.com",
-    owner: {
-      name: "Lauren Bercier and Laken Swan",
-      founderVerified: true,
-    },
+    owners: [
+      { name: "Lauren Bercier", founderVerified: true },
+      { name: "Laken Swan", founderVerified: true },
+    ],
     image: "/images/placeholder.svg",
     services: [
       "Bridal Bouquets",
@@ -125,10 +120,7 @@ export const businesses: Business[] = [
     city: "Lafayette",
     state: "Louisiana",
     website: "https://www.flutterlafayette.com/",
-    owner: {
-      name: "Natalie Guillory",
-      founderVerified: true,
-    },
+    owners: [{ name: "Natalie Guillory", founderVerified: true }],
     image: "/images/placeholder.svg",
     services: [
       "Women's Apparel",
@@ -146,33 +138,6 @@ export const businesses: Business[] = [
     createdAt: "2025-01-01",
   },
   {
-    id: "12",
-    name: "Maven Womenswear",
-    slug: "maven-womenswear",
-    description:
-      "Women's clothing boutique in Lafayette, Louisiana, opened in 2012 and founded by Christina Barbier and her husband Daniel; the shop describes itself as family owned and operated. Sells trendy women's clothing and elevated basics in store and online.",
-    category: "Fashion & Jewelry",
-    city: "Lafayette",
-    state: "Louisiana",
-    website: "https://mavenwomenswear.com",
-    owner: {
-      name: "Christina Barbier",
-      founderVerified: true,
-    },
-    image: "/images/placeholder.svg",
-    services: ["Women's Clothing", "Dresses", "Tops", "Bottoms", "Sets"],
-    socialMedia: {
-      instagram: "@mavenwomenswear",
-      facebook: "MavenWomenswear",
-    },
-    contact: {
-      address: "1900 Kaliste Saloom Rd, Suite 200",
-      phone: "+1-337-704-2668",
-    },
-    featured: true,
-    createdAt: "2025-01-01",
-  },
-  {
     id: "14",
     name: "Wonderland Performing Arts",
     slug: "wonderland-performing-arts",
@@ -182,10 +147,7 @@ export const businesses: Business[] = [
     city: "Lafayette",
     state: "Louisiana",
     website: "https://www.wonderlandperformingarts.com",
-    owner: {
-      name: "Allison Barron Brandon",
-      founderVerified: true,
-    },
+    owners: [{ name: "Allison Barron Brandon", founderVerified: true }],
     image: "/images/placeholder.svg",
     services: [
       "Acting",
@@ -194,6 +156,8 @@ export const businesses: Business[] = [
       "Storytelling",
       "Private Lessons",
       "After-School Program",
+      "Summer Camps",
+      "Workshops",
       "Birthday Parties",
       "Facility Rental",
     ],
@@ -219,10 +183,7 @@ export const businesses: Business[] = [
     city: "Lafayette",
     state: "Louisiana",
     website: "https://www.amazingspaces.org/",
-    owner: {
-      name: "Renée Ory",
-      founderVerified: true,
-    },
+    owners: [{ name: "Renée Ory", founderVerified: true }],
     image: "/images/placeholder.svg",
     services: [
       "Home Organizing",
@@ -253,10 +214,7 @@ export const businesses: Business[] = [
     city: "Lafayette",
     state: "Louisiana",
     website: "https://krystenledetinteriors.com",
-    owner: {
-      name: "Krysten Ledet",
-      founderVerified: true,
-    },
+    owners: [{ name: "Krysten Ledet", founderVerified: true }],
     image: "/images/placeholder.svg",
     services: ["Luxury Interior Design", "Design-Build"],
     socialMedia: {
@@ -280,10 +238,7 @@ export const businesses: Business[] = [
     city: "Lafayette",
     state: "Louisiana",
     website: "https://www.preserve-press.com/",
-    owner: {
-      name: "Anne C. Venable",
-      founderVerified: true,
-    },
+    owners: [{ name: "Anne C. Venable", founderVerified: true }],
     image: "/images/placeholder.svg",
     services: [
       "Herbarium Boards",
@@ -315,10 +270,7 @@ export const businesses: Business[] = [
     city: "Lafayette",
     state: "Louisiana",
     website: "https://www.carolineandco.com/",
-    owner: {
-      name: "Charlotte Cryer",
-      founderVerified: true,
-    },
+    owners: [{ name: "Charlotte Cryer", founderVerified: true }],
     image: "/images/placeholder.svg",
     services: [
       "Gifts",
@@ -350,10 +302,7 @@ export const businesses: Business[] = [
     city: "Broussard",
     state: "Louisiana",
     website: "https://pottygirlrestroom.com/",
-    owner: {
-      name: "Deborah Young",
-      founderVerified: true,
-    },
+    owners: [{ name: "Deborah Young", founderVerified: true }],
     image: "/images/placeholder.svg",
     services: [
       "Portable Restrooms",
@@ -376,33 +325,6 @@ export const businesses: Business[] = [
     createdAt: "2025-01-01",
   },
   {
-    id: "24",
-    name: "Bomb Biscuit Atlanta",
-    slug: "bomb-biscuit-atlanta",
-    description:
-      "Biscuit restaurant (Bomb Biscuit Co.) at 519 Memorial Dr SE in Atlanta, started in 2016 as a pop-up Sunday Supper series hosted by Erika Council. Serves biscuit breakfast and brunch dishes made from scratch daily, and takes catering orders.",
-    category: "Food & Dining",
-    city: "Atlanta",
-    state: "Georgia",
-    website: "https://www.bombbiscuitatl.com",
-    owner: {
-      name: "Erika Council",
-    },
-    image: "/images/placeholder.svg",
-    services: ["Biscuit Breakfast & Brunch", "Catering", "Gift Cards"],
-    socialMedia: {
-      instagram: "@bombbiscuitatl",
-      facebook: "bombbiscuitatlanta",
-    },
-    contact: {
-      address: "519 Memorial Dr SE, Suite B-02",
-      phone: "+1-678-949-9439",
-      email: "info@bombbiscuitatl.com",
-    },
-    featured: true,
-    createdAt: "2025-01-01",
-  },
-  {
     id: "23",
     name: "Slutty Vegan",
     slug: "sluttyvegan-atl",
@@ -412,10 +334,7 @@ export const businesses: Business[] = [
     city: "Atlanta",
     state: "Georgia",
     website: "https://sluttyveganatl.com/",
-    owner: {
-      name: "Pinky Cole",
-      founderVerified: true,
-    },
+    owners: [{ name: "Pinky Cole", founderVerified: true }],
     image: "/images/placeholder.svg",
     services: ["Plant-Based Burgers", "Catering", "Food Truck Booking"],
     socialMedia: {
