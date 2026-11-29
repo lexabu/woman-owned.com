@@ -1,16 +1,12 @@
 name: IndexNow
 
 # Pings IndexNow engines (Bing etc.) after each successful production deployment.
-# Best-effort only. Note: deployment_status workflows run from the default branch.
+# Best-effort only.
 on:
   deployment_status:
 
 permissions:
   contents: read
-
-concurrency:
-  group: indexnow
-  cancel-in-progress: true
 
 jobs:
   submit:
