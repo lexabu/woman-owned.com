@@ -9,6 +9,7 @@ import {
   getFeaturedBusinessesByCity,
   getCityBySlug,
   getAllCities,
+  getTotalBusinessCount,
   getTotalCityCount,
   getBusinessCountByCity
 } from '@/utils/businessUtils';
@@ -41,7 +42,7 @@ export default function HomeCityHighlights() {
               {APP_CONFIG.TAGLINE} in {currentCity.name}
             </h1>
             <p className="text-xl md:text-2xl text-navy-200 mb-8 max-w-3xl mx-auto">
-              {APP_CONFIG.DESCRIPTION} in {currentCity.name}, {currentCity.state}.
+              {APP_CONFIG.DESCRIPTION}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
@@ -67,8 +68,8 @@ export default function HomeCityHighlights() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
             <div>
-              <div className="text-4xl font-bold text-navy-600 mb-2">{featuredBusinesses.length}</div>
-              <div className="text-gray-600">Featured Businesses</div>
+              <div className="text-4xl font-bold text-navy-600 mb-2">{getTotalBusinessCount()}</div>
+              <div className="text-gray-600">Verified Listings</div>
             </div>
             <div>
               <div className="text-4xl font-bold text-navy-600 mb-2">{totalCities}</div>
@@ -76,7 +77,7 @@ export default function HomeCityHighlights() {
             </div>
             <div>
               <div className="text-4xl font-bold text-navy-600 mb-2">{currentCityBusinessCount}</div>
-              <div className="text-gray-600">Local Businesses</div>
+              <div className="text-gray-600">Listings in {currentCity.name}</div>
             </div>
           </div>
         </div>

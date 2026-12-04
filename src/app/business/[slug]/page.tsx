@@ -1,7 +1,7 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ExternalLink, MapPin, Phone, Mail, Instagram, Facebook, Twitter, type LucideIcon } from 'lucide-react';
+import BusinessVisual from '@/components/BusinessVisual';
 import SocialShare from '@/components/SocialShare';
 import JsonLd from '@/components/JsonLd';
 import { businesses } from '@/data/businesses';
@@ -76,20 +76,12 @@ export default async function BusinessPage({ params }: PageProps) {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               {/* Business Image */}
               <div className="lg:col-span-1">
-                <div className="relative h-64 lg:h-80 rounded-lg overflow-hidden bg-gray-200">
-                  <Image
-                    src={business.image}
-                    alt={business.name}
-                    fill
-                    className="object-cover"
-                    unoptimized
-                  />
-                </div>
+                <BusinessVisual business={business} className="h-48 sm:h-64 lg:h-80 rounded-lg" />
               </div>
               
               {/* Business Info */}
               <div className="lg:col-span-2">
-                <div className="flex items-start justify-between mb-4">
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
                   <div>
                     <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">
                       {business.name}

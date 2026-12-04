@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Search, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -53,14 +53,7 @@ export default function Header() {
             </Link>
           </nav>
           
-          <div className="flex items-center space-x-4">
-            <button 
-              className="p-2 text-gray-600 hover:text-navy-600 focus:text-navy-600 focus:ring-2 focus:ring-coral-500 focus:ring-offset-2 rounded-md transition-colors"
-              aria-label="Search businesses"
-              title="Search businesses"
-            >
-              <Search className="h-5 w-5" aria-hidden="true" />
-            </button>
+          <div className="flex items-center">
             <button 
               className="md:hidden p-2 text-gray-600 hover:text-navy-600 focus:text-navy-600 focus:ring-2 focus:ring-coral-500 focus:ring-offset-2 rounded-md transition-colors"
               onClick={toggleMobileMenu}

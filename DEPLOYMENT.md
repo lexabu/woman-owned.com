@@ -12,17 +12,6 @@ Create a `.env.local` file (never commit this to version control):
 # Analytics (Optional)
 NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX
 NEXT_PUBLIC_GTM_ID=GTM-XXXXXXX
-
-# Form Handling (Choose one)
-FORMSPREE_ENDPOINT=https://formspree.io/f/your-form-id
-# OR
-SENDGRID_API_KEY=SG.your-sendgrid-api-key
-SENDGRID_FROM_EMAIL=hello@woman-owned.com
-# OR  
-RESEND_API_KEY=re_your-resend-api-key
-
-# Email Service (Optional)
-ADMIN_EMAIL=admin@woman-owned.com
 ```
 
 ### ✅ Build Verification
@@ -148,31 +137,6 @@ EXPOSE 3000
 CMD ["npm", "start"]
 ```
 
-## 📧 Email Service Setup
-
-### Option 1: Formspree (Easiest)
-
-1. Create account at [formspree.io](https://formspree.io)
-2. Create new form
-3. Copy endpoint URL to `FORMSPREE_ENDPOINT`
-4. Forms will work immediately
-
-### Option 2: SendGrid
-
-1. Create SendGrid account
-2. Generate API key
-3. Verify sender email address
-4. Add API key to environment variables
-5. Uncomment SendGrid code in API routes
-
-### Option 3: Resend
-
-1. Create Resend account
-2. Generate API key  
-3. Verify domain
-4. Add API key to environment variables
-5. Uncomment Resend code in API routes
-
 ## 🔍 Analytics Setup
 
 ### Google Analytics 4
@@ -208,14 +172,6 @@ const nextConfig = {
   ]
 };
 ```
-
-### Rate Limiting
-
-The API routes include basic rate limiting. For production:
-
-1. Use Redis for distributed rate limiting
-2. Consider Cloudflare for DDoS protection
-3. Implement CAPTCHA for forms if needed
 
 ## 📊 Performance Optimization
 
@@ -311,7 +267,6 @@ jobs:
 
 - Set up Google Analytics goals
 - Monitor Core Web Vitals
-- Track business submission rates
 
 ### 3. Regular Updates
 
@@ -345,13 +300,6 @@ echo $NEXT_PUBLIC_GA_ID
 # Variables starting with NEXT_PUBLIC_ are client-side
 ```
 
-### Form Submission Issues
-
-1. Check API route logs in deployment platform
-2. Verify environment variables are set
-3. Test API endpoints directly
-4. Check email service configuration
-
 ---
 
 ## 🎉 Success!
@@ -360,7 +308,7 @@ Your Woman-Owned.com website should now be live and fully functional. The site i
 
 - ✅ SEO optimization with structured data
 - ✅ Analytics tracking  
-- ✅ Form handling with email notifications
+- ✅ Email links for listing requests and contact
 - ✅ Mobile-responsive design
 - ✅ Accessibility compliance
 - ✅ Performance optimization

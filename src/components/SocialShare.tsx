@@ -61,7 +61,7 @@ export default function SocialShare({ url, title, description, className = '' }:
       </button>
 
       {showMenu && (
-        <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 z-50">
+        <div className="absolute left-0 sm:left-auto sm:right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 z-50">
           <div className="p-2">
             <div className="text-sm font-medium text-gray-900 mb-2 px-2">Share this business</div>
             

@@ -7,7 +7,7 @@ This guide covers testing strategies and tools for ensuring the Woman-Owned.com 
 ### Pre-Deployment Testing
 - [ ] Build completes without errors (`npm run build`)
 - [ ] All pages render correctly (`npm run dev`)
-- [ ] Forms submit successfully (contact & business submission)
+- [ ] Email links on `/submit` and `/contact` open a draft to hello@woman-owned.com
 - [ ] Lighthouse scores 90+ in all categories
 - [ ] Mobile responsiveness on multiple devices
 - [ ] Accessibility compliance (axe-core clean)
@@ -20,14 +20,13 @@ This guide covers testing strategies and tools for ensuring the Woman-Owned.com 
 1. **Homepage** → Check hero section loads, featured businesses display
 2. **Directory Navigation** → Test city and category filtering  
 3. **Business Detail** → Verify all information displays, external links work
-4. **Contact Form** → Submit test message, verify email received
-5. **Business Submission** → Complete form, check confirmation
+4. **Contact** → Email links open a prefilled draft
+5. **Business Submission** → Email button opens the submission template
 
 #### Mobile User Flow  
 1. **Responsive Design** → Test on phone/tablet breakpoints
 2. **Touch Navigation** → Verify mobile menu, touch targets
-3. **Form Usability** → Test form completion on mobile
-4. **PWA Install** → Test app installation prompt
+3. **PWA Install** → Test app installation prompt
 
 #### Accessibility Flow
 1. **Keyboard Navigation** → Tab through entire site
@@ -109,7 +108,6 @@ curl -s https://your-site.com | grep -i "twitter:"
 #### Test Checklist Per Browser
 - [ ] Page layout renders correctly
 - [ ] Navigation works properly
-- [ ] Forms submit successfully
 - [ ] Images load and display
 - [ ] JavaScript functionality works
 - [ ] CSS animations/transitions work
@@ -163,33 +161,6 @@ test('has accessible navigation links', () => {
 });
 ```
 
-### 🔍 API Testing
-
-```javascript
-// __tests__/api/contact.test.js
-import { POST } from '@/app/api/contact/route';
-import { NextRequest } from 'next/server';
-
-test('contact form validation', async () => {
-  const request = new NextRequest('http://localhost:3000/api/contact', {
-    method: 'POST',
-    body: JSON.stringify({
-      name: '',
-      email: 'invalid-email',
-      subject: '',
-      message: ''
-    })
-  });
-
-  const response = await POST(request);
-  const data = await response.json();
-
-  expect(response.status).toBe(400);
-  expect(data.success).toBe(false);
-  expect(data.errors).toContain('Name is required');
-});
-```
-
 ### ♿ Accessibility Testing
 
 ```bash
@@ -237,40 +208,6 @@ npx lhci autorun
 
 ## 📋 Testing Scenarios
 
-### 🎯 Business Submission Testing
-
-#### Valid Submission
-```javascript
-const validSubmission = {
-  businessName: "Amazing Hair Salon",
-  ownerName: "Jane Smith", 
-  email: "jane@amazinghair.com",
-  website: "https://amazinghair.com",
-  city: "Lexington",
-  state: "Kentucky",
-  category: "Beauty & Wellness",
-  description: "Professional hair styling services with over 10 years of experience in the beauty industry.",
-  services: "Hair cuts, coloring, styling, treatments"
-};
-```
-
-#### Invalid Submissions to Test
-- Missing required fields
-- Invalid email format
-- Invalid website URL
-- Description too short (<50 chars)
-- Description too long (>1000 chars)
-
-### 📞 Contact Form Testing
-
-#### Test Cases
-- Valid contact submission
-- Missing required fields
-- Invalid email format
-- Message too short/long
-- Spam keyword detection
-- Rate limiting (multiple submissions)
-
 ### 🔗 Link Testing
 
 ```bash
@@ -281,38 +218,6 @@ blc https://your-site.com -ro --exclude "linkedin.com,twitter.com"
 # Or use online tools:
 # - W3C Link Checker
 # - Dead Link Checker
-```
-
-## 🛡️ Security Testing
-
-### 🔒 Basic Security Checks
-
-#### Rate Limiting
-```bash
-# Test rate limiting on contact form
-for i in {1..15}; do
-  curl -X POST https://your-site.com/api/contact \
-    -H "Content-Type: application/json" \
-    -d '{"name":"Test","email":"test@test.com","subject":"Test","message":"Test message"}' \
-    --write-out "%{http_code}\n"
-done
-# Should see 429 responses after limit reached
-```
-
-#### Input Validation
-```bash
-# Test SQL injection attempts (should be blocked)
-curl -X POST https://your-site.com/api/contact \
-  -H "Content-Type: application/json" \
-  -d '{"name":"'\''; DROP TABLE users; --","email":"test@test.com","subject":"Test","message":"Test"}'
-```
-
-#### XSS Prevention
-```bash
-# Test XSS attempts (should be sanitized)
-curl -X POST https://your-site.com/api/contact \
-  -H "Content-Type: application/json" \
-  -d '{"name":"<script>alert(\"XSS\")</script>","email":"test@test.com","subject":"Test","message":"Test"}'
 ```
 
 ## 📊 Performance Benchmarks
