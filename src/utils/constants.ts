@@ -4,6 +4,7 @@ export const APP_CONFIG = {
   TAGLINE: 'Discover Amazing Women-Owned Businesses',
   DESCRIPTION: 'Supporting women entrepreneurs and connecting you with incredible local businesses that make our communities stronger.',
   BASE_URL: 'https://www.woman-owned.com',
+  CONTACT_EMAIL: 'hello@woman-owned.com',
 } as const;
 
 // Business categories
@@ -112,14 +113,4 @@ export const COLORS = {
   SUCCESS: '#10b981', // green-500 (for future use)
   WARNING: '#f59e0b', // amber-500 (for future use)
   DANGER: '#ef4444', // red-500 (for future use)
-} as const;
-
-// Color utilities for email templates and other use cases
-export const EMAIL_COLORS = {
-  HEADER: COLORS.CORAL[500],
-  TEXT: COLORS.NAVY[600], 
-  LABEL: COLORS.NAVY[500],
-  BACKGROUND: COLORS.NEUTRAL.LIGHT_GRAY,
-  MUTED_TEXT: COLORS.NEUTRAL.MEDIUM_GRAY,
-  DARK_TEXT: COLORS.NEUTRAL.DARK_TEXT,
 } as const;

@@ -8,7 +8,7 @@ A modern, SEO-optimized directory platform celebrating women-owned businesses. I
 - **Responsive Design**: Mobile-first approach with beautiful, accessible UI
 - **Static Site Generation**: Optimal performance with Next.js App Router
 - **Business Directory**: Searchable by city and category with detailed business profiles
-- **Submission Forms**: Easy business and contact form handling
+- **Email Submissions**: Listing requests and questions go to hello@woman-owned.com by `mailto:` link; the site collects no form data
 - **Scalable Architecture**: Ready to expand to new cities and categories
 
 ## 🚀 Getting Started
@@ -50,7 +50,7 @@ src/
 ├── app/                    # Next.js App Router pages
 │   ├── directory/         # Directory pages with filtering
 │   ├── business/         # Individual business pages
-│   ├── submit/           # Business submission form
+│   ├── submit/           # How to submit a business by email
 │   ├── about/            # About page
 │   └── contact/          # Contact page
 ├── components/            # Reusable React components

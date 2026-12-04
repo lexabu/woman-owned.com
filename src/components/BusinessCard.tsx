@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import Image from 'next/image';
+import BusinessVisual from '@/components/BusinessVisual';
 import { Business } from '@/types/business';
 import { ExternalLink, MapPin } from 'lucide-react';
 
@@ -10,15 +10,7 @@ interface BusinessCardProps {
 export default function BusinessCard({ business }: BusinessCardProps) {
   return (
     <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-      <div className="relative h-48 bg-gray-200">
-        <Image
-          src={business.image}
-          alt={business.name}
-          fill
-          className="object-cover"
-          unoptimized
-        />
-      </div>
+      <BusinessVisual business={business} className="h-48" />
       
       <div className="p-6">
         <div className="flex items-start justify-between mb-2">
