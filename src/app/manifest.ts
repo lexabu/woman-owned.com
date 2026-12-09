@@ -18,28 +18,9 @@ export default function manifest(): MetadataRoute.Manifest {
     categories: ['business', 'directory', 'local', 'women', 'entrepreneurs'],
     icons: [
       {
-        src: '/icon-192.png',
-        sizes: '192x192',
-        type: 'image/png',
-        purpose: 'maskable'
-      },
-      {
-        src: '/icon-512.png', 
-        sizes: '512x512',
-        type: 'image/png',
-        purpose: 'maskable'
-      },
-      {
-        src: '/icon-192.png',
-        sizes: '192x192',
-        type: 'image/png',
-        purpose: 'any'
-      },
-      {
-        src: '/icon-512.png',
-        sizes: '512x512', 
-        type: 'image/png',
-        purpose: 'any'
+        src: '/apple-icon',
+        sizes: '180x180',
+        type: 'image/png'
       }
     ],
     shortcuts: [
@@ -47,38 +28,19 @@ export default function manifest(): MetadataRoute.Manifest {
         name: 'Browse Directory',
         short_name: 'Directory',
         description: 'Browse all women-owned businesses',
-        url: '/directory',
-        icons: [{ src: '/icon-192.png', sizes: '192x192' }]
+        url: '/directory'
       },
       {
         name: 'Submit Business',
         short_name: 'Submit',
         description: 'Submit your women-owned business',
-        url: '/submit',
-        icons: [{ src: '/icon-192.png', sizes: '192x192' }]
+        url: '/submit'
       },
       {
         name: `${firstCity.name} Businesses`,
         short_name: firstCity.name,
         description: `View businesses in ${firstCity.name}, ${firstCity.state}`,
-        url: `/directory/${firstCity.slug}`,
-        icons: [{ src: '/icon-192.png', sizes: '192x192' }]
-      }
-    ],
-    screenshots: [
-      {
-        src: '/screenshot-wide.png',
-        sizes: '1280x720',
-        type: 'image/png',
-        form_factor: 'wide',
-        label: 'Woman-Owned business directory homepage'
-      },
-      {
-        src: '/screenshot-narrow.png',
-        sizes: '375x812',
-        type: 'image/png', 
-        form_factor: 'narrow',
-        label: 'Woman-Owned mobile business listings'
+        url: `/directory/${firstCity.slug}`
       }
     ]
   };

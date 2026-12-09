@@ -39,7 +39,6 @@ This document outlines all features and capabilities of the Woman-Owned.com plat
   - XML sitemap with proper priorities
   - Robots.txt configuration
   - Canonical URLs
-- **Core Web Vitals Monitoring** and performance tracking
 - **Image Optimization** with Next.js Image component
 
 ### 🎨 User Experience
@@ -109,7 +108,6 @@ This document outlines all features and capabilities of the Woman-Owned.com plat
 ### 🧪 Testing & Quality
 - **TypeScript** throughout for type safety  
 - **ESLint Configuration** with strict rules
-- **Performance Monitoring** built-in
 - **Error Tracking** and logging system
 
 ### 📚 Documentation
@@ -156,7 +154,6 @@ This document outlines all features and capabilities of the Woman-Owned.com plat
 - **Perfect Lighthouse SEO Score** achievable
 - **Rich Results Eligible**: LocalBusiness, Breadcrumbs, FAQ
 - **Mobile-Friendly**: Google Mobile-First indexing ready
-- **Core Web Vitals Optimized**: LCP, FID, CLS metrics tracked
 
 ### 🎯 Conversion Optimization
 - **Clear Call-to-Actions** throughout the user journey
