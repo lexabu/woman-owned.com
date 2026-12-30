@@ -81,7 +81,8 @@ Words:
 - **email submission**: how requests arrive. The button opens the visitor's own email app; nothing is sent until they
   press send.
 - **submission template**: the list of details filled in for them.
-- **CTA**: the button or link you want pressed. The main ones are "Explore Directory" and "Submit Your Business".
+- **CTA**: the button or link you want pressed. The main ones are "Explore Directory" and "Submit Your
+  Business", which goes to `/submit`. On that page, "Email Your Submission" opens the draft email.
 - **online form**: Not here yet. The site collects no form data.
 - **owner login**: Not here yet. Owners write in to change their listing.
 - **claimed listing**: Not here yet. Nothing marks a listing its owner has confirmed.
