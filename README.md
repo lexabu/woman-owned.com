@@ -2,6 +2,8 @@
 
 A modern, SEO-optimized directory platform celebrating women-owned businesses. It is small and growing city by city; every listing is checked against the business's own website. Built with Next.js 15, TypeScript, and Tailwind CSS.
 
+Asking an agent for something? [docs/vocabulary.md](docs/vocabulary.md) lists the words to use, grouped by the result you want: keep it true in any PR that renames, adds or removes something it names.
+
 ## 🌟 Features
 
 - **SEO-Optimized**: Complete meta tags, structured data, sitemaps, and Open Graph support
